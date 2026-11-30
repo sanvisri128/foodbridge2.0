@@ -8,10 +8,8 @@ import axios from 'axios';
 // Create the context
 const AuthContext = createContext(null);
 
-// Axios base URL:
-// - In dev: defaults to '' (proxied by Vite to localhost:5000)
-// - In production: uses VITE_API_BASE_URL (e.g. https://foodbridge-backend.onrender.com)
-axios.defaults.baseURL = import.meta.env.VITE_API_BASE_URL || '';
+// Relative API URL: Vite proxies /api in development and Vercel rewrites it in production.
+axios.defaults.baseURL = '/api';
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -51,7 +49,7 @@ export function AuthProvider({ children }) {
         return;
       }
       try {
-        const { data } = await axios.get('/api/auth/me');
+        const { data } = await axios.get('/auth/me');
         setUser(data.user);
       } catch {
         // Token expired or invalid — clear it

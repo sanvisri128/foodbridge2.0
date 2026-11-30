@@ -32,7 +32,7 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const { data } = await axios.post('/api/auth/login', formData);
+      const { data } = await axios.post('/auth/login', formData);
       login(data.user, data.token);
       // Navigate based on role
       navigate(data.user.role === 'ngo' ? '/dashboard' : '/donate');

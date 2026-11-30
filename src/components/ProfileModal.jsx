@@ -19,7 +19,7 @@ export default function ProfileModal({ onClose }) {
     // Fetch personal impact stats
     const fetchImpact = async () => {
       try {
-        const { data } = await axios.get('/api/auth/impact');
+        const { data } = await axios.get('/auth/impact');
         setImpactStats(data);
       } catch {
         // ignore
@@ -39,7 +39,7 @@ export default function ProfileModal({ onClose }) {
     setMessage({ type: '', text: '' });
 
     try {
-      const { data } = await axios.put('/api/auth/profile', formData);
+      const { data } = await axios.put('/auth/profile', formData);
       login(data.user, token);
       setMessage({ type: 'success', text: 'Profile updated successfully!' });
       setTimeout(() => {
