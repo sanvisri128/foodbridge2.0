@@ -26,13 +26,18 @@ export default function HomePage() {
     // Fetch live platform metrics
     const loadPlatformData = async () => {
       try {
+        // Event Loop in the FoodBridge project
+        
         const [statsRes, donationsRes] = await Promise.all([
           axios.get('/api/donations/stats/platform'),
           axios.get('/api/donations?category=&location='),
+          // While these requests are in flight, JavaScript can keep running other code instead of blocking the page.
         ]);
+        
         if (statsRes.data) setStats(statsRes.data);
         if (donationsRes.data?.donations) {
           setLiveDonations(donationsRes.data.donations.slice(0, 3));
+          // After the current synchronous work finishes and both promises resolve, execution resumes here with their results.
         }
       } catch (err) {
         console.error('Home live stats fetch error:', err);
