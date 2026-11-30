@@ -370,6 +370,7 @@ export default function DonationDetailModal({
                 disabled={isClaiming}
                 className="btn-primary text-sm py-2 px-6 shadow-md"
               >
+                {/* The click callback delegates the claim to the parent's async API handler. */}
                 {isClaiming ? 'Claiming...' : 'Claim This Donation'}
               </button>
             )}
