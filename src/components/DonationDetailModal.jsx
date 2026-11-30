@@ -71,7 +71,7 @@ export default function DonationDetailModal({
     setActionSuccess('');
 
     try {
-      await axios.post(`/api/donations/${donation._id}/verify-pickup`, {
+      await axios.post(`/donations/${donation._id}/verify-pickup`, {
         pickupCode: verifyOtp.trim(),
       });
       setActionSuccess('Pickup verified successfully! Status marked as Completed.');
@@ -89,7 +89,7 @@ export default function DonationDetailModal({
     setCancelling(true);
     setActionError('');
     try {
-      await axios.post(`/api/donations/${donation._id}/cancel`, {
+      await axios.post(`/donations/${donation._id}/cancel`, {
         reason: isProviderOwner ? 'Provider cancelled' : 'NGO cancelled claim',
       });
       setActionSuccess('Donation status updated.');

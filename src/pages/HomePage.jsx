@@ -29,8 +29,8 @@ export default function HomePage() {
         // Event Loop for  the FoodBridge project
         
         const [statsRes, donationsRes] = await Promise.all([
-          axios.get('/api/donations/stats/platform'),
-          axios.get('/api/donations?category=&location='),
+          axios.get('/donations/stats/platform'),
+          axios.get('/donations?category=&location='),
           // While these requests are in flight, JavaScript can keep running other code instead of blocking the page.
         ]);
         

@@ -26,7 +26,7 @@ export default function NotificationCenter() {
   const fetchNotifications = useCallback(async () => {
     if (!user) return;
     try {
-      const { data } = await axios.get('/api/notifications');
+      const { data } = await axios.get('/notifications');
       setNotifications(data.notifications || []);
       setUnreadCount(data.unreadCount || 0);
     } catch {
@@ -54,7 +54,7 @@ export default function NotificationCenter() {
 
   const markAsRead = async (id) => {
     try {
-      await axios.put(`/api/notifications/${id}/read`);
+      await axios.put(`/notifications/${id}/read`);
       setNotifications((prev) =>
         prev.map((n) => (n._id === id ? { ...n, read: true } : n))
       );
@@ -66,7 +66,7 @@ export default function NotificationCenter() {
 
   const markAllAsRead = async () => {
     try {
-      await axios.put('/api/notifications/read-all');
+      await axios.put('/notifications/read-all');
       setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
       setUnreadCount(0);
     } catch (err) {

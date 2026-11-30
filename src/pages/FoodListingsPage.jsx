@@ -60,7 +60,7 @@ export default function FoodListingsPage() {
       if (maxHours) params.maxHours = maxHours;
       if (searchLocation) params.location = searchLocation;
 
-      const { data } = await axios.get('/api/donations', { params });
+      const { data } = await axios.get('/donations', { params });
       setDonations(data.donations || []);
     } catch {
       setError('Failed to load donations. Please try again.');
@@ -96,7 +96,7 @@ export default function FoodListingsPage() {
     setClaimMessage({ id: null, type: '', text: '' });
 
     try {
-      const { data } = await axios.post(`/api/donations/${donationId}/claim`);
+      const { data } = await axios.post(`/donations/${donationId}/claim`);
       setClaimMessage({
         id: donationId,
         type: 'success',

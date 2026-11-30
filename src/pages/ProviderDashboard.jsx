@@ -37,8 +37,8 @@ export default function ProviderDashboard() {
     setLoading(true);
     try {
       const [donationsRes, impactRes] = await Promise.all([
-        axios.get('/api/donations/my'),
-        axios.get('/api/auth/impact'),
+        axios.get('/donations/my'),
+        axios.get('/auth/impact'),
       ]);
       setDonations(donationsRes.data.donations || []);
       setImpact(impactRes.data || null);
@@ -68,7 +68,7 @@ export default function ProviderDashboard() {
     setOtpMessage({ type: '', text: '' });
 
     try {
-      const { data } = await axios.post(`/api/donations/${selectedDonationId}/verify-pickup`, {
+      const { data } = await axios.post(`/donations/${selectedDonationId}/verify-pickup`, {
         pickupCode: otpCode.trim(),
       });
       setOtpMessage({

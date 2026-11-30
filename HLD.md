@@ -297,10 +297,9 @@ erDiagram
 
 ```mermaid
 graph LR
-    subgraph Frontend Hosting [Vercel / Netlify]
+    subgraph Frontend Hosting [Vercel]
         V_STATIC[Static Asset Hosting: HTML/JS/CSS]
-        V_CONF[vercel.json Rewrites: /* -> /index.html]
-        V_ENV[VITE_API_BASE_URL]
+        V_CONF[vercel.json Rewrites: /api/* -> Render API; /* -> /]
     end
 
     subgraph Backend Hosting [Render / Railway / VM]
@@ -312,11 +311,13 @@ graph LR
         DB_CLUSTER[(Replica Set Cluster)]
     end
 
-    V_STATIC -->|API Calls via Axios| R_NODE
+    V_STATIC -->|Relative /api requests via Vercel rewrite| V_CONF
+    V_CONF -->|HTTPS /api/*| R_NODE
     R_NODE -->|Mongoose Connection| DB_CLUSTER
 ```
 
 - **Production Configuration:**
-  - `vercel.json` provides client-side routing rewrites for single-page routing without 404s.
+  - `vercel.json` sends `/api/*` requests to the Render backend before applying the React SPA fallback.
+  - The frontend uses `/api` as a relative Axios base URL; no `VITE_API_BASE_URL` is needed on Vercel.
   - Backend environment variables configured for database connection strings and JWT secrets.
   - Express serves compiled frontend assets from `dist/` as a built-in fallback monolith if deployed to a single host.

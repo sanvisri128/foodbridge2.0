@@ -64,7 +64,7 @@ export default function DonateFoodPage() {
   const fetchMyDonations = useCallback(async () => {
     try {
       setListLoading(true);
-      const { data } = await axios.get('/api/donations/my');
+      const { data } = await axios.get('/donations/my');
       setMyDonations(data.donations || []);
     } catch (err) {
       console.error('Failed to load donations', err);
@@ -94,7 +94,7 @@ export default function DonateFoodPage() {
     setLoading(true);
 
     try {
-      await axios.post('/api/donations', form);
+      await axios.post('/donations', form);
       setSuccess('Donation posted successfully! Nearby NGOs have been alerted.');
       setForm({
         foodName: '',
@@ -119,7 +119,7 @@ export default function DonateFoodPage() {
     if (!window.confirm('Delete this donation listing?')) return;
     setDeletingId(id);
     try {
-      await axios.delete(`/api/donations/${id}`);
+      await axios.delete(`/donations/${id}`);
       setMyDonations((prev) => prev.filter((d) => d._id !== id));
     } catch (err) {
       alert(err.response?.data?.message || 'Delete failed.');

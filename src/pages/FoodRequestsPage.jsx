@@ -62,7 +62,7 @@ export default function FoodRequestsPage() {
       if (dietaryType !== 'any') params.dietaryType = dietaryType;
       if (locationSearch) params.location = locationSearch;
 
-      const { data } = await axios.get('/api/requests', { params });
+      const { data } = await axios.get('/requests', { params });
       setRequests(data.requests || []);
     } catch {
       setError('Failed to load food requests.');
@@ -82,7 +82,7 @@ export default function FoodRequestsPage() {
     setFormMsg({ type: '', text: '' });
 
     try {
-      await axios.post('/api/requests', newRequest);
+      await axios.post('/requests', newRequest);
       setFormMsg({ type: 'success', text: 'Food request posted! Providers in your area will be notified.' });
       setTimeout(() => {
         setShowModal(false);
@@ -122,7 +122,7 @@ export default function FoodRequestsPage() {
     setFulfillMsg({ id: null, type: '', text: '' });
 
     try {
-      await axios.post(`/api/requests/${requestId}/fulfill`);
+      await axios.post(`/requests/${requestId}/fulfill`);
       setFulfillMsg({
         id: requestId,
         type: 'success',

@@ -37,7 +37,7 @@ export default function NGODashboard() {
 
   const fetchImpact = useCallback(async () => {
     try {
-      const { data } = await axios.get('/api/auth/impact');
+      const { data } = await axios.get('/auth/impact');
       setImpact(data);
     } catch (err) {
       console.error(err);
@@ -52,7 +52,7 @@ export default function NGODashboard() {
       if (filterDietary) params.dietaryType = filterDietary;
       if (filterLocation) params.location = filterLocation;
 
-      const { data } = await axios.get('/api/donations', { params });
+      const { data } = await axios.get('/donations', { params });
       setAvailable(data.donations || []);
     } catch (err) {
       console.error(err);
@@ -64,7 +64,7 @@ export default function NGODashboard() {
   const fetchClaimed = useCallback(async () => {
     setClaimedLoading(true);
     try {
-      const { data } = await axios.get('/api/donations/claimed');
+      const { data } = await axios.get('/donations/claimed');
       setClaimed(data.donations || []);
     } catch (err) {
       console.error(err);
@@ -87,7 +87,7 @@ export default function NGODashboard() {
     setClaimingId(donationId);
     setClaimMsg({ id: null, type: '', text: '' });
     try {
-      const { data } = await axios.post(`/api/donations/${donationId}/claim`);
+      const { data } = await axios.post(`/donations/${donationId}/claim`);
       setClaimMsg({
         id: donationId,
         type: 'success',
@@ -112,7 +112,7 @@ export default function NGODashboard() {
   const handleCancelClaim = async (donationId) => {
     if (!window.confirm('Release this claim so other NGOs can pick it up?')) return;
     try {
-      await axios.post(`/api/donations/${donationId}/cancel`, {
+      await axios.post(`/donations/${donationId}/cancel`, {
         reason: 'NGO volunteer unable to pickup',
       });
       fetchAll();
