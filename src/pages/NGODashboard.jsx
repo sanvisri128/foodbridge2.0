@@ -87,7 +87,9 @@ export default function NGODashboard() {
     setClaimingId(donationId);
     setClaimMsg({ id: null, type: '', text: '' });
     try {
+      // Handler setup above executes synchronously before this request is awaited.
       const { data } = await axios.post(`/donations/${donationId}/claim`);
+      // While it waits, JavaScript can run other work; after settlement, this continuation runs as a microtask when the call stack is clear.
       setClaimMsg({
         id: donationId,
         type: 'success',

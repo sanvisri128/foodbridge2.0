@@ -96,7 +96,9 @@ export default function FoodListingsPage() {
     setClaimMessage({ id: null, type: '', text: '' });
 
     try {
+      // Validation and handler setup above execute synchronously before this request is awaited.
       const { data } = await axios.post(`/donations/${donationId}/claim`);
+      // While it waits, JavaScript can run other work; after settlement, this continuation runs as a microtask when the call stack is clear.
       setClaimMessage({
         id: donationId,
         type: 'success',
