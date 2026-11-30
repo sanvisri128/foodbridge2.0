@@ -26,7 +26,7 @@ export default function HomePage() {
     // Fetch live platform metrics
     const loadPlatformData = async () => {
       try {
-        // Event Loop in the FoodBridge project
+        // Event Loop for  the FoodBridge project
         
         const [statsRes, donationsRes] = await Promise.all([
           axios.get('/api/donations/stats/platform'),
