@@ -86,29 +86,30 @@ export default function NGODashboard() {
   const handleClaim = async (donationId) => {
     setClaimingId(donationId);
     setClaimMsg({ id: null, type: '', text: '' });
-    try {
-      // Handler setup above executes synchronously before this request is awaited.
-      const { data } = await axios.post(`/donations/${donationId}/claim`);
-      // While it waits, JavaScript can run other work; after settlement, this continuation runs as a microtask when the call stack is clear.
-      setClaimMsg({
-        id: donationId,
-        type: 'success',
-        text: `Donation claimed! Verification OTP: ${data.pickupCode}`,
+    return Promise.resolve()
+      .then(() => axios.post(`/donations/${donationId}/claim`))
+      .then(({ data }) => {
+        setClaimMsg({
+          id: donationId,
+          type: 'success',
+          text: `Donation claimed! Verification OTP: ${data.pickupCode}`,
+        });
+        // Move to claimed list
+        setAvailable((prev) => prev.filter((d) => d._id !== donationId));
+        setClaimed((prev) => [data.donation, ...prev]);
+        setActiveTab('active_pickups');
+        fetchImpact();
+      })
+      .catch((err) => {
+        setClaimMsg({
+          id: donationId,
+          type: 'error',
+          text: err.response?.data?.message || 'Claim failed. Please try again.',
+        });
+      })
+      .finally(() => {
+        setClaimingId(null);
       });
-      // Move to claimed list
-      setAvailable((prev) => prev.filter((d) => d._id !== donationId));
-      setClaimed((prev) => [data.donation, ...prev]);
-      setActiveTab('active_pickups');
-      fetchImpact();
-    } catch (err) {
-      setClaimMsg({
-        id: donationId,
-        type: 'error',
-        text: err.response?.data?.message || 'Claim failed. Please try again.',
-      });
-    } finally {
-      setClaimingId(null);
-    }
   };
 
   const handleCancelClaim = async (donationId) => {
