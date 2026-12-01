@@ -95,26 +95,27 @@ export default function FoodListingsPage() {
     setClaimingId(donationId);
     setClaimMessage({ id: null, type: '', text: '' });
 
-    try {
-      // Validation and handler setup above execute synchronously before this request is awaited.
-      const { data } = await axios.post(`/donations/${donationId}/claim`);
-      // While it waits, JavaScript can run other work; after settlement, this continuation runs as a microtask when the call stack is clear.
-      setClaimMessage({
-        id: donationId,
-        type: 'success',
-        text: `Donation claimed! Verification OTP: ${data.pickupCode}. Please check your Dashboard.`,
+    return Promise.resolve()
+      .then(() => axios.post(`/donations/${donationId}/claim`))
+      .then(({ data }) => {
+        setClaimMessage({
+          id: donationId,
+          type: 'success',
+          text: `Donation claimed! Verification OTP: ${data.pickupCode}. Please check your Dashboard.`,
+        });
+        // Remove from available list
+        setDonations((prev) => prev.filter((d) => d._id !== donationId));
+      })
+      .catch((err) => {
+        setClaimMessage({
+          id: donationId,
+          type: 'error',
+          text: err.response?.data?.message || 'Claim failed. Please try again.',
+        });
+      })
+      .finally(() => {
+        setClaimingId(null);
       });
-      // Remove from available list
-      setDonations((prev) => prev.filter((d) => d._id !== donationId));
-    } catch (err) {
-      setClaimMessage({
-        id: donationId,
-        type: 'error',
-        text: err.response?.data?.message || 'Claim failed. Please try again.',
-      });
-    } finally {
-      setClaimingId(null);
-    }
   };
 
   const clearFilters = () => {
